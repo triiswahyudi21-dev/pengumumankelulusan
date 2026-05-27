@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pengumuman Kelulusan SMPN 3 Besuki</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 15px rgba(234,179,8,0.2); }
+      50% { box-shadow: 0 0 30px rgba(234,179,8,0.5); }
+    }
+    @keyframes confetti-fall {
+      0% { transform: translateY(-10%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
+    .countdown-ring { animation: pulse-glow 2s infinite; }
+    .confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      animation: confetti-fall 3s ease-in-out forwards;
+      z-index: 99;
+    }
+    body { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body class="h-full bg-slate-950 text-white antialiased">
+  <div id="app" class="min-h-full w-full flex flex-col justify-between p-4 md:p-8" style="background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%); font-family: 'DM Sans', sans-serif;">
+    
+    <main class="flex-grow flex items-center justify-center w-full max-w-xl mx-auto">
+      
+      <div id="page-countdown" class="w-full text-center">
+        <div class="animate-fade-in-up bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl px-5 py-8 md:p-10 shadow-2xl flex flex-col items-center">
+          <h2 class="text-sm md:text-base font-bold text-gray-400 tracking-widest uppercase mb-2">Selamat Datang di Website</h2>
+          <p class="text-xs md:text-sm font-semibold text-yellow-500/90 tracking-wider uppercase mb-3">Kelulusan Resmi</p>
+          <h1 id="school-title-countdown" class="text-2xl md:text-4xl font-black text-white mb-6 tracking-tight" style="font-family: 'Playfair Display', serif;">SMPN 3 BESUKI</h1>
+          
+          <div class="w-32 h-32 md:w-44 md:h-44 flex items-center justify-center mb-6 bg-black/20 rounded-full p-3 border border-white/5 shadow-inner">
+            <img id="logo-countdown" src="" alt="Logo Sekolah" class="w-full h-full object-contain hidden"> 
+            <i id="icon-countdown" data-lucide="graduation-cap" class="w-16 h-16 text-yellow-500"></i>
+          </div>
+
+          <p class="text-gray-300 text-sm md:text-base font-medium mb-5 max-w-xs">Masuk Untuk Cek Hasil Kelulusan dalam</p>
+          
+          <div class="countdown-ring w-24 h-24 md:w-28 md:h-28 rounded-full border-4 border-yellow-500 flex items-center justify-center mb-6 bg-black/30">
+            <span id="countdown-number" class="text-4xl md:text-5xl font-black text-yellow-500" style="font-family: 'Playfair Display', serif;">5</span>
+          </div>
+          <p id="year-countdown" class="text-gray-500 text-xs tracking-wider">Tahun Ajaran 2025/2026</p>
+        </div>
+      </div>
+
+      <div id="page-login" class="w-full hidden">
+        <div class="animate-fade-in-up bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl px-5 py-8 md:p-10 shadow-2xl text-center flex flex-col items-center">
+          <div class="w-full">
+            <h2 class="text-sm md:text-base font-bold text-gray-400 tracking-wider uppercase mb-1">Pengumuman Hasil Kelulusan</h2>
+            <h3 id="school-title-login" class="text-2xl md:text-3xl font-black text-yellow-500 mb-6" style="font-family: 'Playfair Display', serif;">SMPN 3 BESUKI</h3>
+            
+            <div class="w-28 h-28 md:w-36 md:h-36 flex items-center justify-center mx-auto mb-6 bg-black/20 rounded-full p-3 border border-white/5 shadow-inner">
+              <img id="logo-login" src="" alt="Logo Sekolah" class="w-full h-full object-contain hidden"> 
+              <i id="icon-login" data-lucide="user-check" class="w-14 h-14 text-yellow-500"></i>
+            </div>
+            
+            <p class="text-xs md:text-sm text-gray-300 font-medium mb-5 max-w-xs mx-auto">Untuk melanjutkan, silakan masuk ke halaman NISN</p>
+          </div>
+          
+          <form id="login-form" class="w-full space-y-4 text-left">
+            <div>
+              <label for="nis-input" class="block text-[10px] font-bold text-gray-400 tracking-widest uppercase mb-1.5 pl-1">Nomor Induk Siswa Nasional (NISN)</label> 
+              <input type="tel" pattern="[0-9]*" inputmode="numeric" id="nis-input" required placeholder="Masukkan 10 digit NISN" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition text-center font-bold tracking-widest text-base md:text-lg">
+            </div>
+            <div id="error-msg" class="text-red-400 text-xs hidden text-center bg-red-500/10 py-2 rounded-lg border border-red-500/20">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5 inline mr-1 align-middle"></i> <span class="align-middle">NISN tidak ditemukan. Periksa kembali.</span>
+            </div>
+            <button type="submit" class="w-full py-3.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-bold rounded-xl transition active:scale-[0.98] flex items-center justify-center gap-2 uppercase tracking-wider text-xs md:text-sm shadow-lg shadow-yellow-500/10"> 
+              <i data-lucide="search" class="w-4 h-4"></i> Lihat Hasil Sekarang 
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div id="page-result" class="w-full hidden">
+        <div id="result-card" class="animate-fade-in-up bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl px-4 py-6 md:p-8 shadow-2xl text-center">
+          </div>
+      </div>
+
+    </main>
+
+    <footer class="w-full text-center text-[10px] text-gray-600 tracking-wider pt-6 border-t border-white/[0.02]">
+      &copy; 2026 SMPN 3 Besuki. All Rights Reserved.
+    </footer>
+  </div>
+
+<script>
+// === DATA SISWA ===
+const students = [
+  { nis: "0117536643", nama: "ACHMAD IQBAL MAULIDI AL ARIF", status: "LULUS" },
+  { nis: "0107050509", nama: "ADHAIDIL NUR ANGGRAINI NOVITASARI", status: "LULUS" },
+  { nis: "0108512978", nama: "ADINDA ALYA ZAHWA", status: "LULUS" },
+  { nis: "0117013090", nama: "AFTHIN AMALIA IZZA", status: "LULUS" },
+  { nis: "0111728021", nama: "AHMAD MUSHANNIF FIKRI", status: "LULUS" },
+  { nis: "0109474585", nama: "AL FURQAN HADI RAMADHAN", status: "LULUS" },
+  { nis: "0103085456", nama: "AL FURQON WALI MAHESAJENAR", status: "LULUS" },
+  { nis: "0116549986", nama: "ALIFAH UMI ZAMRONAH", status: "LULUS" },
+  { nis: "0112910587", nama: "ALYA ZULFA FAIQOTUR RACHMANIA", status: "LULUS" },
+  { nis: "0106092102", nama: "BEZALIEL OKTAVIANO", status: "LULUS" },
+  { nis: "0107970309", nama: "DIMAS WAHYU ISWANTORO", status: "LULUS" },
+  { nis: "0108948096", nama: "ENGGAR RAMADANI PUTRI", status: "LULUS" },
+  { nis: "0105633491", nama: "FABIAN PASHA AL AZFARREZQY", status: "LULUS" },
+  { nis: "0113851102", nama: "FARHAN MUFTAH", status: "LULUS" },
+  { nis: "0103828346", nama: "GITALIA ANANDA RAMADANI", status: "LULUS" },
+  { nis: "0108448156", nama: "HABIL BAJABIR", status: "LULUS" },
+  { nis: "0101334430", nama: "ICHA DWI PRAMITA", status: "LULUS" },
+  { nis: "0115138520", nama: "ISTIQOM NADAMIYAH SABIL", status: "LULUS" },
+  { nis: "0111459461", nama: "KINAYRA AJENG DWI ARDA PUTRI", status: "LULUS" },
+  { nis: "0102084577", nama: "MAIDA KANAYA KUSUMA", status: "LULUS" },
+  { nis: "0105055374", nama: "MOH. ABDURRAHMAN DAFFRIL", status: "LULUS" },
+  { nis: "0102748615", nama: "MOH. SEPTIAN RAMADANI", status: "LULUS" },
+  { nis: "0106189880", nama: "MUH. RAIHAN RAMI HARTONO", status: "LULUS" },
+  { nis: "0105979694", nama: "MUHAMMAD AKMAL FAIRUZ", status: "LULUS" },
+  { nis: "0113949896", nama: "MUHAMMAD GILANG RAMADHANI", status: "LULUS" },
+  { nis: "0105091855", nama: "MUHAMMAD RAKA WAHYUDI", status: "LULUS" },
+  { nis: "0114116722", nama: "MUHAMMAD TEGUH ARIFIN", status: "LULUS" },
+  { nis: "0105649971", nama: "PRASETIO NUGROHO RAFI", status: "LULUS" },
+  { nis: "0108249759", nama: "RAMADHANI SATRIA MUKTI", status: "LULUS" },
+  { nis: "0115277142", nama: "REGINA KHANSA IVANA", status: "LULUS" },
+  { nis: "0116091628", nama: "SITI KIRANI CINTA BELA", status: "LULUS" },
+  { nis: "0108226091", nama: "TEGAR RIZKEY WAHYUDINATA", status: "LULUS" },
+  { nis: "0111421134", nama: "VANAYA PUTRI MAULIDYA SUSILO", status: "LULUS" },
+  { nis: "0117936834", nama: "ZIDANE THORIQUL JINAN", status: "LULUS" },
+  { nis: "0102009622", nama: "ACHMAD ZAINUL FIKRI", status: "LULUS" },
+  { nis: "0114084427", nama: "AHMAD SOFYAN", status: "LULUS" },
+  { nis: "0116651538", nama: "ALIVIA PUTRI SEPTIANTY", status: "LULUS" },
+  { nis: "0114772773", nama: "ALMIRA HASNA NAIFAH", status: "LULUS" },
+  { nis: "0116019933", nama: "ALYA PUTRI QONITAH", status: "LULUS" },
+  { nis: "0104936359", nama: "ANDREW ROBIET MAHARDIKA", status: "LULUS" },
+  { nis: "0104245309", nama: "CAHYA QODRY ROMADHON", status: "LULUS" },
+  { nis: "0108508967", nama: "CARIZZA AULIA AMANDA", status: "LULUS" },
+  { nis: "0102385034", nama: "DITA QORY RAMADHANI", status: "LULUS" },
+  { nis: "0125881729", nama: "DWI NUR CAHYANI", status: "LULUS" },
+  { nis: "0107487362", nama: "FARIS HISYAM ZAKARIYYA", status: "LULUS" },
+  { nis: "0114006400", nama: "HAWATI PUTRI KHOLILAH", status: "LULUS" },
+  { nis: "0106150234", nama: "HIJAZI CLEARESTA ALWUTSQA", status: "LULUS" },
+  { nis: "0112910591", nama: "JANEETA FATIN ABSOULTH", status: "LULUS" },
+  { nis: "0119170198", nama: "KUNARSIH RAISSA MEKA", status: "LULUS" },
+  { nis: "0119065456", nama: "LINTANG RHAKA BUMINTARA", status: "LULUS" },
+  { nis: "0102393764", nama: "MAULIDA IZZA AFKARINA", status: "LULUS" },
+  { nis: "0102562105", nama: "MOHAMMAD KHOIRUDDIN", status: "LULUS" },
+  { nis: "0108783255", nama: "MUHAMMAD ADHIM ARAFAH", status: "LULUS" },
+  { nis: "0118457391", nama: "MUHAMMAD DANI ZAKI HIDAYATULLAH", status: "LULUS" },
+  { nis: "3114479103", nama: "MUHAMMAD PUTRA MAULANA", status: "LULUS" },
+  { nis: "0119315335", nama: "MUHAMMAD RIF'AN", status: "LULUS" },
+  { nis: "0103146695", nama: "MUHAMMAD RISQI FUDDAILLAH", status: "LULUS" },
+  { nis: "0107376768", nama: "MUHAMMAD ZAINUR ROZIKIN", status: "LULUS" },
+  { nis: "0101367149", nama: "NAISY LIZEA AYU", status: "LULUS" },
+  { nis: "0119741071", nama: "R.B. MUHAMMAD YASIN KHAIRON HIDAYAT", status: "LULUS" },
+  { nis: "0102576065", nama: "RAFA ABABIL NUR IMAM", status: "LULUS" },
+  { nis: "0102864065", nama: "REGA DWI ADITYA", status: "LULUS" },
+  { nis: "0117846008", nama: "SALWA FADIYATURRAHMAH", status: "LULUS" },
+  { nis: "0106101120", nama: "SILFIATUL HASANAH", status: "LULUS" },
+  { nis: "0105766144", nama: "SOFIYA AMALIA", status: "LULUS" },
+  { nis: "0116878742", nama: "THITO FEBRIANS SUBARJA", status: "LULUS" },
+  { nis: "0101230105", nama: "WITHNY FARAH RUSYDA", status: "LULUS" },
+  { nis: "0106734044", nama: "ZASKIYA SUCI RAMADHANI", status: "LULUS" }
+];
+
+// === CONFIG DEFAULTS ===
+const defaultConfig = {
+  school_name: "SMPN 3 BESUKI",
+  academic_year: "2025/2026",
+  logo_url: "https://i.ibb.co.com/23fG3rX0/LOGO-SMPN-3-BESUKI-removebg-preview.png", 
+  background_color: "#0d1117",
+  accent_color: "#eab308",
+  text_color: "#ffffff",
+  font_family: "Playfair Display",
+  font_size: 16
+};
+
+function applyConfig(config) {
+  const name = config.school_name || defaultConfig.school_name;
+  const year = config.academic_year || defaultConfig.academic_year;
+  const logoUrl = config.logo_url || defaultConfig.logo_url;
+  
+  document.getElementById('school-title-countdown').textContent = name;
+  document.getElementById('school-title-login').textContent = name;
+  document.getElementById('year-countdown').textContent = `Tahun Ajaran ${year}`;
+
+  updateLogoDisplay(logoUrl);
+}
+
+function updateLogoDisplay(logoUrl) {
+  const countdownLogo = document.getElementById('logo-countdown');
+  const loginLogo = document.getElementById('logo-login');
+  const countdownIcon = document.getElementById('icon-countdown');
+  const loginIcon = document.getElementById('icon-login');
+  
+  if (logoUrl && logoUrl.trim() !== "") {
+    if (countdownLogo) { countdownLogo.src = logoUrl; countdownLogo.classList.remove('hidden'); }
+    if (loginLogo) { loginLogo.src = logoUrl; loginLogo.classList.remove('hidden'); }
+    if (countdownIcon) countdownIcon.classList.add('hidden');
+    if (loginIcon) loginIcon.classList.add('hidden');
+  }
+}
+
+if (window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => applyConfig(config),
+    mapToCapabilities: (config) => ({
+      recolorables: [], borderables: [], fontEditable: {}, fontSizeable: {}
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ["school_name", config.school_name || defaultConfig.school_name],
+      ["academic_year", config.academic_year || defaultConfig.academic_year],
+      ["logo_url", config.logo_url || defaultConfig.logo_url]
+    ])
+  });
+}
+
+// === COUNTDOWN TIMING ===
+let count = 5;
+const countdownEl = document.getElementById('countdown-number');
+const interval = setInterval(() => {
+  count--;
+  if (countdownEl) countdownEl.textContent = count;
+  if (count <= 0) {
+    clearInterval(interval);
+    document.getElementById('page-countdown').classList.add('hidden');
+    document.getElementById('page-login').classList.remove('hidden');
+    updateLogoDisplay(defaultConfig.logo_url);
+    lucide.createIcons();
+  }
+}, 1000);
+
+// === LOGIN HANDLER ===
+document.getElementById('login-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nis = document.getElementById('nis-input').value.trim();
+  const student = students.find(s => s.nis === nis);
+  const errorMsg = document.getElementById('error-msg');
+
+  if (!student) {
+    errorMsg.classList.remove('hidden');
+    lucide.createIcons();
+    return;
+  }
+
+  errorMsg.classList.add('hidden');
+  document.getElementById('page-login').classList.add('hidden');
+  document.getElementById('page-result').classList.remove('hidden');
+  showResult(student);
+});
+
+// === SHOW RESULT (DENGAN LOGO DI ATAS KATA SELAMAT) ===
+function showResult(student) {
+  const isLulus = student.status === "LULUS";
+  const card = document.getElementById('result-card');
+  const logoUrl = defaultConfig.logo_url;
+
+  if (isLulus) {
+    spawnConfetti();
+    card.innerHTML = `
+      <div class="w-24 h-24 flex items-center justify-center mx-auto mb-4 bg-black/10 rounded-full p-2 border border-white/5 shadow-inner">
+        <img src="${logoUrl}" alt="Logo Sekolah" class="w-full h-full object-contain">
+      </div>
+      
+      <h2 class="text-2xl md:text-3xl font-black text-yellow-500 mb-1" style="font-family:'Playfair Display',serif;">SELAMAT!</h2>
+      <p class="text-sm md:text-base font-medium text-gray-400 mb-4">Anda Dinyatakan Lulus</p>
+      
+      <div class="bg-white/5 border border-white/10 rounded-xl p-4 text-left space-y-1 mb-5 text-xs md:text-sm">
+        <p class="text-gray-400">Nama Lengkap:</p>
+        <p class="text-white font-bold tracking-wide border-b border-white/5 pb-2 mb-2 break-words text-sm md:text-base">${student.nama}</p>
+        <div class="flex justify-between text-gray-300">
+          <span>NISN: <strong>${student.nis}</strong></span>
+          <span>Status: <strong class="text-green-400">LULUS</strong></span>
+        </div>
+      </div>
+
+      <div class="bg-green-500/10 border border-green-500/20 rounded-xl p-3.5 mb-5 text-center">
+        <p class="text-green-400 text-xs md:text-sm font-bold flex items-center justify-center gap-1.5">
+          <i data-lucide="check-circle" class="w-4 h-4"></i> Berhasil Menyelesaikan Pendidikan
+        </p>
+      </div>
+
+      <div class="bg-white/[0.02] border border-white/5 rounded-xl p-4 text-left">
+        <h4 class="text-yellow-500 font-bold text-xs tracking-wider text-center mb-3" style="font-family:'Playfair Display',serif;">CATATAN KELULUSAN</h4>
+        <p class="text-gray-400 text-[11px] md:text-xs leading-relaxed text-center">
+          Surat Keterangan Kelulusan (SKL) resmi dapat diambil di bagian tata usaha sekolah pada hari kerja dengan membawa atribut lengkap.
+        </p>
+      </div>
+    `;
+  } else {
+    card.innerHTML = `
+      <div class="w-20 h-20 flex items-center justify-center mx-auto mb-4 bg-black/20 rounded-full p-2 border border-white/5">
+        <img src="${logoUrl}" alt="Logo Sekolah" class="w-full h-full object-contain opacity-50">
+      </div>
+      <h2 class="text-xl font-bold text-white mb-2" style="font-family:'Playfair Display',serif;">Informasi Kelulusan</h2>
+      <p class="text-white text-base font-bold mb-1 break-words">${student.nama}</p>
+      <p class="text-gray-500 text-xs mb-4">NISN: ${student.nis}</p>
+      <div class="bg-red-500/10 border border-red-500/20 rounded-xl p-4 mb-4">
+        <p class="text-red-400 text-sm font-bold flex items-center justify-center gap-1.5"><i data-lucide="info" class="w-4 h-4"></i> Data Belum Tersedia / Tidak Lulus</p>
+      </div>
+      <p class="text-gray-400 text-xs">Silakan hubungi ruang panitia kelulusan sekolah untuk informasi selengkapnya.</p>
+    `;
+  }
+  lucide.createIcons();
+}
+
+// === CONFETTI SYSTEM ===
+function spawnConfetti() {
+  const colors = ['#eab308','#22c55e','#3b82f6','#f97316'];
+  for (let i = 0; i < 30; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.top = '-10px';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 1.5 + 's';
+    piece.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 4000);
+  }
+}
+
+// Memicu rendering pertama kali
+updateLogoDisplay(defaultConfig.logo_url);
+lucide.createIcons();
+</script>
+</body>
+</html>
